@@ -510,8 +510,18 @@ def test_ai_agent_files(cookies, context, use_ai_agents, rest_api, frontend_pipe
         assert (project / ".claude/skills/new-app/SKILL.md").read_text().startswith("---\nname: new-app\n")
 
 
-@pytest.mark.parametrize("slug", ["project slug", "Project_Slug"])
-def test_invalid_slug(cookies, context, slug):
+@pytest.mark.parametrize(
+    ("slug", "error"),
+    [
+        ("project slug", "not a valid Python identifier"),
+        ("Project_Slug", "should be all lowercase"),
+        ("class", "Python keyword"),
+        ("async", "Python keyword"),
+        ("json", "standard-library module"),
+        ("logging", "standard-library module"),
+    ],
+)
+def test_invalid_slug(cookies, context, capfd, slug, error):
     """Invalid slug should fail pre-generation hook."""
     context.update({"project_slug": slug})
 
@@ -519,6 +529,7 @@ def test_invalid_slug(cookies, context, slug):
 
     assert result.exit_code != 0
     assert isinstance(result.exception, FailedHookException)
+    assert error in capfd.readouterr().err
 
 
 @pytest.mark.parametrize("invalid_context", UNSUPPORTED_COMBINATIONS)
@@ -579,6 +590,14 @@ def test_package_jsons_removed(cookies, context, frontend_pipeline, package_json
         assert "{{ counter.count }}" in home_view.read_text()
 
 
+@pytest.mark.parametrize(("use_docker", "docs_compose_exists"), [("y", True), ("n", False)])
+def test_docs_compose_removed_without_docker(cookies, context, use_docker, docs_compose_exists):
+    context.update({"use_docker": use_docker})
+    result = cookies.bake(extra_context=context)
+
+    assert (result.project_path / "docker-compose.docs.yml").exists() is docs_compose_exists
+
+
 def test_trim_domain_email(cookies, context):
     """Check that leading and trailing spaces are trimmed in domain and email."""
     context.update(
@@ -633,3 +652,51 @@ def test_pre_commit_without_heroku(cookies, context):
     data = pre_commit_config.read_text()
 
     assert "uv-pre-commit" not in data
+
+
+@pytest.mark.parametrize(
+    ("cloud_provider", "creates_media_dir"),
+    [("None", True), ("AWS", False)],
+)
+def test_production_dockerfile_media_ownership(cookies, context, cloud_provider, creates_media_dir):
+    context.update(
+        {"use_docker": "y", "cloud_provider": cloud_provider, "mail_service": "Other SMTP", "use_whitenoise": "y"},
+    )
+    result = cookies.bake(extra_context=context)
+    assert result.exit_code == 0
+
+    dockerfile = (result.project_path / "compose" / "production" / "django" / "Dockerfile").read_text()
+    media_dir = "${APP_HOME}/my_test_project/media"
+
+    assert (f"mkdir -p {media_dir}" in dockerfile) is creates_media_dir
+    # The directory is created as root, so django must own it to write uploads.
+    assert (f"chown django:django {media_dir}" in dockerfile) is creates_media_dir
+
+
+def test_shell_scripts_are_checked_out_with_lf(cookies, context):
+    """Shell scripts must keep LF line endings, even on Windows with core.autocrlf."""
+    context.update(
+        {
+            "editor": "VS Code",
+            "use_docker": "y",
+            "cloud_provider": "AWS",
+            "use_celery": "y",
+            "use_heroku": "y",
+        },
+    )
+    result = cookies.bake(extra_context=context)
+    assert result.exit_code == 0
+
+    project_path = result.project_path
+    scripts = [
+        path.relative_to(project_path).as_posix()
+        for path in build_files_list(project_path)
+        if path.suffix == ".sh" or (not is_binary(str(path)) and path.read_text().startswith("#!"))
+    ]
+    assert "compose/production/django/entrypoint" in scripts
+    assert ".devcontainer/bashrc.override.sh" in scripts
+
+    sh.git("init", _cwd=str(project_path))
+    output = sh.git("check-attr", "eol", "--", *scripts, _cwd=str(project_path))
+
+    assert output.splitlines() == [f"{script}: eol: lf" for script in scripts]
