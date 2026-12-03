@@ -18,7 +18,7 @@ Instructions for AI coding agents working in this repository. Human docs live in
 - Vue 3 + TypeScript + Vite in `frontend/`, served at `/app/` through django-vite; Tailwind 4 and shadcn-vue (`frontend/components.json`, skill in `.claude/skills/shadcn-vue`, MCP server in `.mcp.json`)
 {%- endif %}
 {%- if cookiecutter.use_wagtail == 'y' %}
-- Wagtail 8 CMS: editor at `/cms/`, page models in `{{ slug }}/cms/`, and Wagtail serves `/` and every path not matched before it
+- Wagtail 7.4 LTS CMS: editor at `/cms/`, page models in `{{ slug }}/cms/`, and Wagtail serves `/` and every path not matched before it
 {%- endif %}
 {%- if cookiecutter.use_docker == 'y' %}
 - Docker Compose for local (`docker-compose.local.yml`) and production (`docker-compose.production.yml`)
