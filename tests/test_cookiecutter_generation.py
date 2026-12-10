@@ -582,12 +582,13 @@ def test_package_jsons_removed(cookies, context, frontend_pipeline, package_json
     vite_files = [
         result.project_path / "frontend" / "package-lock.json",
         result.project_path / "my_test_project" / "tests" / "test_spa.py",
+        result.project_path / "my_test_project" / "views.py",
     ]
     assert all(path.exists() is (frontend_pipeline == "Vite + Vue") for path in vite_files)
     if frontend_pipeline == "Vite + Vue":
         # Copied without rendering: Vue's own {{ }} syntax must survive
-        home_view = result.project_path / "frontend" / "src" / "views" / "HomeView.vue"
-        assert "{{ counter.count }}" in home_view.read_text()
+        faq_block = result.project_path / "frontend" / "src" / "components" / "block" / "faq1.vue"
+        assert "{{ item.question }}" in faq_block.read_text()
 
 
 @pytest.mark.parametrize(("use_docker", "docs_compose_exists"), [("y", True), ("n", False)])

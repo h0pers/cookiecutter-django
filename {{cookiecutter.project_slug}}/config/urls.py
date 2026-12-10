@@ -24,6 +24,10 @@ from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.documents import urls as wagtaildocs_urls
 {%- endif %}
+{%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
+
+from {{ cookiecutter.project_slug }}.views import spa_view
+{%- endif %}
 {%- if cookiecutter.rest_api == 'Django Ninja' %}
 
 from .api import api
@@ -50,7 +54,7 @@ urlpatterns = [
     {%- endif %}
     {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
     # The Vue app shell; Vue Router handles everything under /app/
-    re_path(r"^app/", TemplateView.as_view(template_name="spa.html"), name="spa"),
+    re_path(r"^app/", spa_view, name="spa"),
     {%- endif %}
     {%- if cookiecutter.deploy_ssh == 'y' %}
     # Container healthcheck: answers without touching the database

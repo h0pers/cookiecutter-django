@@ -64,6 +64,8 @@ Run the Vite dev server next to Django, then open http://localhost:8000/app/:
 
 In `frontend/`: `npm run lint`, `npm run format`, and `npm run build`, which type-checks and builds into `{{ cookiecutter.project_slug }}/static/dist`.
 Add shadcn-vue components with `npx shadcn-vue@latest add <component>`.
+Add ready-made page sections from [shadcnblocksvue](https://www.shadcnblocksvue.com) with `npx shadcn-vue@latest add @shadcnblocksvue/<block>`, for example `@shadcnblocksvue/hero1`. Their styles are in `frontend/src/assets/shadcnblocks.css`.
+Pro blocks need an API key: put `SHADCNBLOCKS_API_KEY=...` in `frontend/.env.local` (git ignores it) and add the `Authorization` header from the [shadcnblocksvue docs](https://www.shadcnblocksvue.com/docs/blocks/getting-started) to the registry in `frontend/components.json`.
 {%- endif %}
 
 {%- if cookiecutter.use_celery == "y" %}

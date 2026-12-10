@@ -11,6 +11,7 @@
     {% vite_asset 'src/main.ts' %}
   </head>
   <body>
+    {{ app_config|json_script:"app-config" }}
     <div id="app"></div>
   </body>
 </html>{% endraw %}

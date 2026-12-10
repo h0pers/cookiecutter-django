@@ -11,8 +11,9 @@ What you get
 ------------
 
 * Vue 3, Vue Router and Pinia, scaffolded with ``create-vue`` (TypeScript, ESLint with oxlint, Prettier)
-* Tailwind CSS 4 and shadcn-vue_, with a ``Button`` component as an example
-* ``spa.html``: the Django template that loads the app. Every URL under ``/app/`` renders it, and Vue Router takes over from there.
+* Tailwind CSS 4 and shadcn-vue_, with the shadcnblocksvue_ registry set up for ready-made page sections
+* A sample landing page at ``/app/``, built from shadcnblocksvue blocks. Its company, Tallymint, is fictional: replace the content or the page.
+* ``spa.html``: the Django template that loads the app. Every URL under ``/app/`` renders it, and Vue Router takes over from there. It also embeds the current user and the account URLs (sign in, sign up, sign out, profile) as JSON, so the app knows who is signed in without an API request. ``src/lib/django.ts`` reads them and the ``session`` Pinia store exposes them.
 
 The rest of the site is unchanged: ``base.html`` and the allauth pages keep Bootstrap, the same as with ``None``. Tailwind's styles only load on ``/app/``, so they don't clash with Bootstrap.
 
@@ -42,6 +43,7 @@ Run these in ``frontend/``:
 * ``npm run format``: Prettier
 * ``npm run build``: type-checks with ``vue-tsc``, then builds into ``<project_slug>/static/dist``
 * ``npx shadcn-vue@latest add <component>``: adds a component under ``src/components/ui``. ESLint skips that folder because the CLI generates it.
+* ``npx shadcn-vue@latest add @shadcnblocksvue/<block>``: adds a block under ``src/components/block``, with the components it uses. Blocks take their content through props and aren't edited by hand; their styles are in ``src/assets/shadcnblocks.css``. Pro blocks need an API key: see the `shadcnblocksvue docs <https://www.shadcnblocksvue.com/docs/blocks/getting-started>`_.
 
 With ``ci_tool=Github``, a ``frontend`` CI job checks formatting, lints, type-checks and builds.
 
@@ -55,3 +57,4 @@ The built files reference each other with relative URLs, so they work wherever `
 .. _Vite: https://vite.dev
 .. _django-vite: https://github.com/MrBin99/django-vite
 .. _shadcn-vue: https://www.shadcn-vue.com
+.. _shadcnblocksvue: https://www.shadcnblocksvue.com
