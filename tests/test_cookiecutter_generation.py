@@ -579,8 +579,10 @@ def test_package_jsons_removed(cookies, context, frontend_pipeline, package_json
 
     has_package_jsons = package_json.exists() or package_lock_json.exists()
     assert has_package_jsons is package_jsons_exist
+    assert not (result.project_path / "frontend" / "package-lock.json").exists()
     vite_files = [
-        result.project_path / "frontend" / "package-lock.json",
+        result.project_path / "frontend" / "pnpm-lock.yaml",
+        result.project_path / "frontend" / "pnpm-workspace.yaml",
         result.project_path / "my_test_project" / "spa" / "views.py",
         result.project_path / "my_test_project" / "spa" / "tests" / "test_views.py",
     ]

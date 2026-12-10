@@ -24,26 +24,27 @@ With Docker, the ``node`` service runs the Vite dev server on port 5173. Open th
 
 The ``node`` service sets ``WATCH_POLLING=true`` because file change events don't reach containers with some Docker setups (for example Colima, or WSL2 with files on Windows). Polling uses CPU. If file events reach your containers, set it to ``'false'`` in ``docker-compose.local.yml``.
 
-Without Docker, run the dev server next to Django:
+Without Docker, you need pnpm_. Run the dev server next to Django:
 
 .. code-block:: bash
 
     cd frontend
-    npm install
-    npm run dev
+    pnpm install
+    pnpm run dev
 
-To load the built files instead of the dev server, for example to check a build, run ``npm run build`` and set ``DJANGO_VITE_DEV_MODE=False``.
+To load the built files instead of the dev server, for example to check a build, run ``pnpm run build`` and set ``DJANGO_VITE_DEV_MODE=False``.
 
 Commands
 --------
 
-Run these in ``frontend/``:
+The app uses pnpm, with ``pnpm-lock.yaml`` as its lockfile. Run these in ``frontend/``:
 
-* ``npm run lint``: oxlint and ESLint, with fixes
-* ``npm run format``: Prettier
-* ``npm run build``: type-checks with ``vue-tsc``, then builds into ``<project_slug>/static/dist``
-* ``npx shadcn-vue@latest add <component>``: adds a component under ``src/components/ui``. ESLint skips that folder because the CLI generates it.
-* ``npx shadcn-vue@latest add @shadcnblocksvue/<block>``: adds a block under ``src/components/block``, with the components it uses. Blocks take their content through props and aren't edited by hand; their styles are in ``src/assets/shadcnblocks.css``. Pro blocks need an API key: see the `shadcnblocksvue docs <https://www.shadcnblocksvue.com/docs/blocks/getting-started>`_.
+* ``pnpm add <pkg>``: adds a dependency (``-D`` for tooling)
+* ``pnpm run lint``: oxlint and ESLint, with fixes
+* ``pnpm run format``: Prettier
+* ``pnpm run build``: type-checks with ``vue-tsc``, then builds into ``<project_slug>/static/dist``
+* ``pnpm exec shadcn-vue add <component>``: adds a component under ``src/components/ui``. ESLint skips that folder because the CLI generates it.
+* ``pnpm exec shadcn-vue add @shadcnblocksvue/<block>``: adds a block under ``src/components/block``, with the components it uses. Blocks take their content through props and aren't edited by hand; their styles are in ``src/assets/shadcnblocks.css``. Pro blocks need an API key: see the `shadcnblocksvue docs <https://www.shadcnblocksvue.com/docs/blocks/getting-started>`_.
 
 With ``ci_tool=Github``, a ``frontend`` CI job checks formatting, lints, type-checks and builds.
 
@@ -56,5 +57,6 @@ The built files reference each other with relative URLs, so they work wherever `
 
 .. _Vite: https://vite.dev
 .. _django-vite: https://github.com/MrBin99/django-vite
+.. _pnpm: https://pnpm.io/installation
 .. _shadcn-vue: https://www.shadcn-vue.com
 .. _shadcnblocksvue: https://www.shadcnblocksvue.com

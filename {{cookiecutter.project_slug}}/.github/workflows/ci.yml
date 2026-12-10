@@ -161,23 +161,22 @@ jobs:
       - name: Checkout Code Repository
         uses: actions/checkout@v6
 
-      - name: Set up Node
-        uses: actions/setup-node@v7
+      # Installs Node and the pnpm version from packageManager, then the dependencies.
+      # Keep the Node major in sync with compose/local/node/Dockerfile.
+      - name: Set up pnpm and Node
+        uses: pnpm/setup@v3
         with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
+          working-directory: frontend
+          runtime: node@26
+          cache: true
 
       - name: Check formatting
-        run: npx prettier --check src/
+        run: pnpm exec prettier --check src/
 
-      # Without the --fix of `npm run lint`, so problems fail the job
+      # Without the --fix of `pnpm run lint`, so problems fail the job
       - name: Lint
-        run: npx oxlint . && npx eslint .
+        run: pnpm exec oxlint . && pnpm exec eslint .
 
       - name: Type-check and build
-        run: npm run build
+        run: pnpm run build
 {%- endif %}

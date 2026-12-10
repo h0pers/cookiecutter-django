@@ -95,7 +95,9 @@ updates:
 {%- endif %}
 {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
 
-  # Enable version updates for the Vue app's npm packages
+  # Enable version updates for the Vue app's packages; the 'npm' ecosystem covers pnpm.
+  # Dependabot doesn't yet read pnpm-lock.yaml files that pin pnpm (packageManager),
+  # so security alerts for these packages are missing: run `pnpm audit` instead.
   - package-ecosystem: 'npm'
     directory: '/frontend'
     # Every weekday

@@ -1,0 +1,3 @@
+allowBuilds:
+  # Ships a prebuilt binary, so its build script isn't needed
+  fsevents: false

@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "shadcnVue": {
-      "command": "npx",
-      "args": ["shadcn-vue@latest", "mcp", "--cwd", "frontend"]
+      "command": "pnpm",
+      "args": ["--dir", "frontend", "exec", "shadcn-vue", "mcp"]
     }
   }
 }

@@ -47,7 +47,7 @@ pre-commit run --all-files                            # ruff, djLint and the oth
 Add Python dependencies with `{{ run }}uv add <pkg>` (`--group dev` for tooling).
 {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
 
-Frontend, from `frontend/`: `npm run dev`, `npm run build` (type-checks, then builds), `npm run lint`, `npm run format`.
+Frontend, from `frontend/` with pnpm: `pnpm run dev`, `pnpm run build` (type-checks, then builds), `pnpm run lint`, `pnpm run format`. Add packages with `pnpm add <pkg>`.
 {%- endif %}
 
 Before you finish a change, run pre-commit, mypy and the tests, plus `makemigrations --check` if you touched models.
@@ -141,6 +141,6 @@ The `.claude/rules/` files hold the details for each area; the skills in `.claud
 ## Don't
 
 - Edit migrations that are already committed; add a new one instead.
-- Edit `.envs/.production/`, `uv.lock`{% if cookiecutter.frontend_pipeline == 'Vite + Vue' %} or `frontend/package-lock.json`{% endif %} by hand. A hook in `.claude/hooks/` blocks these edits.
+- Edit `.envs/.production/`, `uv.lock`{% if cookiecutter.frontend_pipeline == 'Vite + Vue' %} or `frontend/pnpm-lock.yaml`{% endif %} by hand. A hook in `.claude/hooks/` blocks these edits.
 - Put queries, `.save()` calls or business logic in views{% if cookiecutter.rest_api == 'DRF' %}, serializers{% endif %}, forms, model `save()` or signals.
 - Commit secrets.

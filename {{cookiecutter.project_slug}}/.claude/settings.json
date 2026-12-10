@@ -13,9 +13,10 @@
       "Bash(uv run python manage.py check *)",
 {%- endif %}
 {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
-      "Bash(npm run lint)",
-      "Bash(npm run format)",
-      "Bash(npm run build)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run format)",
+      "Bash(pnpm run build)",
+      "Bash(pnpm exec shadcn-vue *)",
 {%- endif %}
       "Bash(pre-commit run *)"
     ]
