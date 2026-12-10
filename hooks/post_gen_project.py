@@ -95,8 +95,7 @@ def remove_walg_files():
 def remove_vite_files():
     shutil.rmtree("frontend")
     Path("{{ cookiecutter.project_slug }}", "templates", "spa.html").unlink()
-    Path("{{ cookiecutter.project_slug }}", "views.py").unlink()
-    shutil.rmtree(Path("{{ cookiecutter.project_slug }}", "tests"))
+    shutil.rmtree(Path("{{ cookiecutter.project_slug }}", "spa"))
 
 
 def remove_ai_agent_files():

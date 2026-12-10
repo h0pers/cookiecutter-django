@@ -85,6 +85,9 @@ config/
 {%- if cookiecutter.use_wagtail == 'y' %}
 ├── cms/                       Wagtail page models, HomePageService, setup_cms command
 {%- endif %}
+{%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
+├── spa/                       SpaView: serves the Vue app shell at /app/
+{%- endif %}
 ├── templates/                 Django templates{% if cookiecutter.frontend_pipeline == 'Vite + Vue' %}; spa.html is the Vue app shell{% endif %}
 └── static/
 {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}

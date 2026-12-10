@@ -581,8 +581,8 @@ def test_package_jsons_removed(cookies, context, frontend_pipeline, package_json
     assert has_package_jsons is package_jsons_exist
     vite_files = [
         result.project_path / "frontend" / "package-lock.json",
-        result.project_path / "my_test_project" / "tests" / "test_spa.py",
-        result.project_path / "my_test_project" / "views.py",
+        result.project_path / "my_test_project" / "spa" / "views.py",
+        result.project_path / "my_test_project" / "spa" / "tests" / "test_views.py",
     ]
     assert all(path.exists() is (frontend_pipeline == "Vite + Vue") for path in vite_files)
     if frontend_pipeline == "Vite + Vue":

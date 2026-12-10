@@ -139,6 +139,9 @@ LOCAL_APPS = [
 {%- if cookiecutter.use_wagtail == 'y' %}
     "{{ cookiecutter.project_slug }}.cms",
 {%- endif %}
+{%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
+    "{{ cookiecutter.project_slug }}.spa",
+{%- endif %}
     # Your stuff: custom apps go here
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps

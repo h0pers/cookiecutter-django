@@ -13,7 +13,7 @@ What you get
 * Vue 3, Vue Router and Pinia, scaffolded with ``create-vue`` (TypeScript, ESLint with oxlint, Prettier)
 * Tailwind CSS 4 and shadcn-vue_, with the shadcnblocksvue_ registry set up for ready-made page sections
 * A sample landing page at ``/app/``, built from shadcnblocksvue blocks. Its company, Tallymint, is fictional: replace the content or the page.
-* ``spa.html``: the Django template that loads the app. Every URL under ``/app/`` renders it, and Vue Router takes over from there. It also embeds the current user and the account URLs (sign in, sign up, sign out, profile) as JSON, so the app knows who is signed in without an API request. ``src/lib/django.ts`` reads them and the ``session`` Pinia store exposes them.
+* ``spa.html``: the Django template that loads the app. The ``spa`` app renders it for every URL under ``/app/``, and Vue Router takes over from there. It also embeds the current user and the account URLs (sign in, sign up, sign out, profile) as JSON, so the app knows who is signed in without an API request. ``src/lib/django.ts`` reads them and the ``session`` Pinia store exposes them.
 
 The rest of the site is unchanged: ``base.html`` and the allauth pages keep Bootstrap, the same as with ``None``. Tailwind's styles only load on ``/app/``, so they don't clash with Bootstrap.
 
