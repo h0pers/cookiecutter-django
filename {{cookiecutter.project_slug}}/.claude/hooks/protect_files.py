@@ -10,7 +10,8 @@ from pathlib import Path
 MIGRATION = re.compile(r"/migrations/\d{4}_\w+\.py$")
 LOCKFILES = {
     "uv.lock": "Change dependencies with `uv add <pkg>` or `uv remove <pkg>`.",
-    "package-lock.json": "Change dependencies with `npm install <pkg>` in frontend/.",
+    "package-lock.json": "Change dependencies with `npm install <pkg>`.",
+    "pnpm-lock.yaml": "Change dependencies with `pnpm add <pkg>` in frontend/.",
 }
 
 

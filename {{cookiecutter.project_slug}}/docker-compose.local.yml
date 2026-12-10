@@ -134,7 +134,7 @@ services:
       # See server.watch in frontend/vite.config.ts; set to 'false' where file events reach the container
       WATCH_POLLING: 'true'
     # Listen on all interfaces so the browser reaches the dev server through the published port
-    command: npm run dev -- --host 0.0.0.0
+    command: pnpm run dev --host 0.0.0.0
     ports:
       - '5173:5173'
   {%- endif %}

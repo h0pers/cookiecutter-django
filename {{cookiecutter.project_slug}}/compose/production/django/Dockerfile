@@ -10,12 +10,17 @@ RUN npm run build
 {%- elif cookiecutter.frontend_pipeline == 'Vite + Vue' -%}
 FROM docker.io/node:26.5-bookworm-slim AS client-builder
 
+# Keep the tag in sync with packageManager in frontend/package.json
+COPY --from=ghcr.io/pnpm/pnpm:12.28.0 /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
+ENV pnpm_config_store_dir=/var/cache/pnpm
+
 WORKDIR /app/frontend
-COPY ./frontend/package.json ./frontend/package-lock.json ./
-RUN npm ci && npm cache clean --force
+COPY ./frontend/package.json ./frontend/pnpm-lock.yaml ./frontend/pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm pnpm install --frozen-lockfile
 COPY ./frontend ./
 # Type-checks, then builds into /app/{{ cookiecutter.project_slug }}/static/dist
-RUN npm run build
+RUN pnpm run build
 {%- endif %}
 # define an alias for the specific python version used in this file.
 FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim AS python-build-stage

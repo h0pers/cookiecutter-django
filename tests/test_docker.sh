@@ -52,7 +52,7 @@ docker compose -f docker-compose.local.yml run --rm django python manage.py make
 # which warns when django-vite has no manifest; the build also type-checks.
 if [ -f "frontend/package.json" ]
 then
-    docker compose -f docker-compose.local.yml run --rm node npm run build
+    docker compose -f docker-compose.local.yml run --rm node pnpm run build
 fi
 
 # Make sure the check doesn't raise any warnings

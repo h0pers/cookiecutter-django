@@ -9,9 +9,6 @@ from django.http import HttpResponse
 {%- endif %}
 from django.urls import include
 from django.urls import path
-{%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
-from django.urls import re_path
-{%- endif %}
 from django.views import defaults as default_views
 from django.views.generic import TemplateView
 {%- if cookiecutter.rest_api == 'DRF' %}
@@ -50,7 +47,7 @@ urlpatterns = [
     {%- endif %}
     {%- if cookiecutter.frontend_pipeline == 'Vite + Vue' %}
     # The Vue app shell; Vue Router handles everything under /app/
-    re_path(r"^app/", TemplateView.as_view(template_name="spa.html"), name="spa"),
+    path("app/", include("{{ cookiecutter.project_slug }}.spa.urls", namespace="spa")),
     {%- endif %}
     {%- if cookiecutter.deploy_ssh == 'y' %}
     # Container healthcheck: answers without touching the database
