@@ -38,6 +38,14 @@ updates:
       babel:
         patterns:
           - "@babel/*"
+      sass:
+        patterns:
+          - "sass"
+          - "sass-loader"
+          - "gulp-sass"
+      webpack:
+        patterns:
+          - "webpack*"
 
   # Enable version updates for Docker
   - package-ecosystem: "docker"
