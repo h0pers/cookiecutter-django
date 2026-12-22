@@ -593,6 +593,19 @@ def test_package_jsons_removed(cookies, context, frontend_pipeline, package_json
         assert "{{ item.question }}" in faq_block.read_text()
 
 
+def test_check_yaml_accepts_pnpm_lockfile(cookies, context):
+    """pnpm-lock.yaml holds several YAML documents, which check-yaml rejects by default."""
+    context.update({"frontend_pipeline": "Vite + Vue"})
+    result = cookies.bake(extra_context=context)
+
+    lockfile = result.project_path / "frontend" / "pnpm-lock.yaml"
+    assert len(list(yaml.safe_load_all(lockfile.read_text()))) > 1
+
+    config = yaml.safe_load((result.project_path / ".pre-commit-config.yaml").read_text())
+    hooks = {hook["id"]: hook for repo in config["repos"] for hook in repo["hooks"]}
+    assert "--allow-multiple-documents" in hooks["check-yaml"]["args"]
+
+
 @pytest.mark.parametrize(("use_docker", "docs_compose_exists"), [("y", True), ("n", False)])
 def test_docs_compose_removed_without_docker(cookies, context, use_docker, docs_compose_exists):
     context.update({"use_docker": use_docker})
